@@ -60,11 +60,6 @@ body {
   color: #e9eef5;
   background: #16273d;
 }
-.site-nav__tabs a.active {
-  background: #fff;
-  color: #0f1c2e;
-  font-weight: 600;
-}
 
 main {
   max-width: 1100px;
@@ -74,7 +69,6 @@ main {
 
 section {
   background: rgba(244, 247, 251, 0.92);
-  border-radius: 16px;
   padding: 1.25rem 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
