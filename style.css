@@ -69,6 +69,8 @@ main {
 
 section {
   background: rgba(244, 247, 251, 0.92);
+  margin: 2rem 15rem;
+  border-radius: 12px;
   padding: 1.25rem 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
