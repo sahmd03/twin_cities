@@ -21,15 +21,18 @@
     echo '<p>Database connection failed.</p>';
   }
   ?>
-  <header>
-    <h1><?php echo SITE_NAME; ?></h1>
-    <nav>
-      <a href="#cities">Cities</a>
-      <a href="#weather">Weather</a>
-      <a href="#maps">Maps</a>
-      <a href="rss.php">RSS</a>
-    </nav>
-  </header>
+<header class="site-nav">
+  <div class="site-nav__brand">Birmingham &amp; Chicago</div>
+  <div class="site-nav__tag">Twin Cities</div>
+  <nav>
+    <ul class="site-nav__tabs">
+      <li><a class="active" href="#cities">Cities</a></li>
+      <li><a href="#weather">Weather</a></li>
+      <li><a href="#maps">Maps</a></li>
+      <li><a href="rss.php">RSS</a></li>
+    </ul>
+  </nav>
+</header>
 
   <!-- <main> -->
     <?php require 'includes/cities.php'; ?>
