@@ -5,7 +5,10 @@
     define('DB_USER', 'root');
     define('DB_PASS', ''); // XAMPP default is empty
 
+    // Open-Meteo forecast API. The browser adds latitude and longitude.
     define('OPEN_METEO_URL', 'https://api.open-meteo.com/v1/forecast');
+
+    // Leaflet replaces {s}, {z}, {x}, and {y} with the map tile it needs.
     define('OPENSTREETMAP_URL', 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
 
     define('SITE_NAME', 'Birmingham & Chicago Twin Cities');

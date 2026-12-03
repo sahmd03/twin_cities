@@ -42,6 +42,7 @@ body {
 .site-nav__tabs {
   list-style: none;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 4px;
   margin: 14px 0 0;
@@ -60,6 +61,11 @@ body {
   color: #e9eef5;
   background: #16273d;
 }
+.site-nav__tabs a.active {
+  background: #fff;
+  color: #0f1c2e;
+  font-weight: 600;
+}
 
 main {
   max-width: 1100px;
@@ -69,10 +75,10 @@ main {
 
 section {
   background: rgba(244, 247, 251, 0.92);
-  margin: 2rem 15rem;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 1.25rem 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
+  scroll-margin-top: 1rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
@@ -84,10 +90,18 @@ section h2 {
 }
 
 .city-grid,
-.map-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.map-grid,
+.photo-pair {
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+}
+
+.city-grid > article,
+.map-grid > div,
+.photo-pair > div {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .city-grid article,
@@ -100,6 +114,52 @@ section h2 {
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.city-grid article {
+  padding: 0 1.1rem 1rem;
+  overflow: hidden;
+}
+
+.city-hero {
+  position: relative;
+  margin: 0 -1.1rem 0.9rem;
+}
+
+.city-hero .card-photo {
+  height: 250px;
+  margin: 0;
+  border-radius: 0;
+}
+
+.city-hero__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4.5rem 1.15rem 1rem;
+  background: linear-gradient(
+    to top,
+    rgba(4, 10, 22, 0.95) 20%,
+    rgba(4, 10, 22, 0.55) 55%,
+    transparent
+  );
+}
+
+.city-grid .city-hero__title h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.city-hero__title p {
+  margin: 0.25rem 0 0;
+  color: #f3d48a;
+  font-size: 0.95rem;
 }
 
 .city-grid article:hover,
@@ -127,6 +187,7 @@ section h2 {
 .detail-photo {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 180px;
   object-fit: cover;
   border-radius: 10px;
@@ -139,6 +200,48 @@ section h2 {
   max-width: 720px;
 }
 
+.photo-city {
+  margin-top: 1.1rem;
+}
+
+.photo-city h3 {
+  margin-bottom: 0.25rem;
+  color: #0f3d5c;
+}
+
+.photo-note {
+  margin-top: 0;
+  color: #3d5163;
+  font-size: 0.92rem;
+}
+
+.photo-pair h3 {
+  margin: 0 0 0.4rem;
+  color: #0f3d5c;
+}
+
+.photo-frame {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.photo-slide {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #d5dee8;
+  transition: opacity 0.25s ease;
+}
+
+.photo-caption {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+}
+
 .map-box {
   height: 320px;
   width: 100%;
@@ -147,13 +250,64 @@ section h2 {
   border: 1px solid var(--line);
 }
 
-@media (max-width: 700px) {
-  .city-grid,
-  .map-grid {
-    grid-template-columns: 1fr;
+header h1 {
+  margin: 0 0 0.4rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+/* Tablet: keep two cards side by side, give the menu room to wrap. */
+@media (max-width: 1024px) {
+  .site-nav {
+    padding: 14px 16px 0;
+  }
+
+  .site-nav__brand {
+    font-size: 1.7rem;
+  }
+
+  .city-grid > article,
+  .map-grid > div,
+  .photo-pair > div {
+    flex: 1 1 260px;
   }
 }
 
-.card-photo {
-  width: 460px;
+/* Phone: stack every card in one column. */
+@media (max-width: 700px) {
+  .site-nav__tabs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-nav__tabs a {
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  main {
+    margin-top: 1rem;
+    padding: 0 0.75rem;
+  }
+
+  section {
+    padding: 1rem;
+  }
+
+  .city-grid > article,
+  .map-grid > div,
+  .photo-pair > div {
+    flex-basis: 100%;
+  }
+
+  .card-photo,
+  .detail-photo,
+  .photo-slide,
+  .city-hero .card-photo {
+    height: 200px;
+  }
+
+  .map-box {
+    height: 240px;
+  }
 }
