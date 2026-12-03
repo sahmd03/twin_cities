@@ -15,10 +15,7 @@ body {
   margin: 0;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   color: var(--ink);
-  background:
-    radial-gradient(circle at top left, #2a5d7c 0%, transparent 40%),
-    linear-gradient(160deg, var(--bg1), var(--bg2));
-  min-height: 100vh;
+  background: #2d4c65;
 }
 
 .site-nav {
