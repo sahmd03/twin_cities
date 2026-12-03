@@ -26,7 +26,7 @@ $database = db_connect();
     <div class="site-nav__tag">Twin Cities</div>
     <nav>
       <ul class="site-nav__tabs">
-        <li><a href="cities.php">Cities</a></li>
+        <li><a href="index.php">Cities</a></li>
         <li><a class="active" href="weather.php">Weather</a></li>
         <li><a href="map.php">Map</a></li>
         <li><a href="rss.php">RSS</a></li>
