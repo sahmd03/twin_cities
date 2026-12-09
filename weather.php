@@ -97,14 +97,7 @@ function get_weather($city){
 <header class="site-nav">
   <div class="site-nav__brand">Birmingham &amp; Chicago</div>
   <div class="site-nav__tag">Twin Cities</div>
-  <nav>
-    <ul class="site-nav__tabs">
-      <li><a href="index.php">Cities</a></li>
-      <li><a class="active" href="weather.php">Weather</a></li>
-      <li><a href="maps.php">Maps</a></li>
-      <li><a href="rss.php">RSS</a></li>
-    </ul>
-  </nav>
+  <?php require __DIR__ . '/components/navbar.php'; ?>
 </header>
 
 <main class="weather">
@@ -153,7 +146,7 @@ function get_weather($city){
       <?php endforeach; ?>
     </div>
 
-    <p class="weather__credit">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+    <p class="api__credit">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
   </section>
 </main>
 

@@ -26,14 +26,7 @@ $cities = $database->query(
   <header class="site-nav">
     <div class="site-nav__brand">Birmingham &amp; Chicago</div>
     <div class="site-nav__tag">Twin Cities</div>
-    <nav>
-      <ul class="site-nav__tabs">
-        <li><a class="active" href="index.php">Cities</a></li>
-        <li><a href="weather.php">Weather</a></li>
-        <li><a href="maps.php">Maps</a></li>
-        <li><a href="rss.php">RSS</a></li>
-      </ul>
-    </nav>
+    <?php require __DIR__ . '/components/navbar.php'; ?>
   </header>
 
   <main>
@@ -41,9 +34,9 @@ $cities = $database->query(
       <h2>Cities</h2>
       <div class="city-grid">
         <!-- Repeat once for each city. -->
-        <?php foreach ($cities as $city): ?>
+        <?php foreach ($cities as $city): ?> <!-- Goes through each city in the cities table and brings back the data -->
           <article>
-            <?php if (!empty($city['Image_URL'])): ?>
+            <?php if (!empty($city['Image_URL'])): ?> <!-- If city has an image URL, display it (URL is in the cities table in the database) -->
               <div class="city-hero">
                 <img class="card-photo" src="<?php echo htmlspecialchars($city['Image_URL']); ?>" alt="">
                 <div class="city-hero__title">
@@ -51,7 +44,7 @@ $cities = $database->query(
                   <p><?php echo htmlspecialchars($city['Country_Name']); ?> · <?php echo htmlspecialchars($city['Continent']); ?></p>
                 </div>
               </div>
-            <?php else: ?>
+            <?php else: ?> <!-- If city doesn't have an image URL, display the city name instead. -->  
               <h3><?php echo htmlspecialchars($city['City_Name']); ?></h3>
             <?php endif; ?>
 

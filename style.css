@@ -107,9 +107,6 @@ section h2 {
   border-radius: 12px;
   padding: 1rem 1.1rem;
   box-shadow: 0 4px 14px rgba(20, 33, 43, 0.08);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
 .city-grid article {
@@ -156,15 +153,6 @@ section h2 {
   margin: 0.25rem 0 0;
   color: #f3d48a;
   font-size: 0.95rem;
-}
-
-.city-grid article:hover,
-.map-grid > div:hover {
-  box-shadow: 0 10px 22px rgba(20, 33, 43, 0.14);
-}
-
-.city-grid article:hover {
-  transform: translateY(-3px);
 }
 
 .city-grid h3,
@@ -455,13 +443,13 @@ header h1 {
   color: #0f1c2e;
 }
 
-.weather__credit {
+.api__credit {
   margin: 1.25rem 0 0;
   font-size: 0.85rem;
   color: #9fb0c5;
 }
 
-.weather__credit a {
+.api__credit a {
   color: #f2b45f;
 }
 
