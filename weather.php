@@ -108,51 +108,53 @@ function get_weather($city){
 </header>
 
 <main class="weather">
-  <h1>Weather</h1>
-  <!-- puts the city cards side by side -->
-  <div class="weather__grid">
-    <?php foreach ($cities as $name => $city): // runs this block once for each city ?>
-    <?php
-      // asks the api for this city's weather (comes back as an array, or null if it failed)
-      $data = get_weather($city);
-      // pick the degree symbol depending on the city's unit
-      $deg = $city['unit'] == 'celsius' ? '°C' : '°F';
-      $code = $data['current']['weather_code'] ?? null;
-    ?>
-    <section class="weather-card<?= $data ? ' weather-card--' . weather_tone($code) : '' ?>">
-      <?php if (!$data): ?>
-        <h2><?= htmlspecialchars($name) ?></h2>
-        <!-- if the weather data can't be accessed this message is displayed -->
-        <p class="weather-card__error">Weather isn't available right now.</p>
-      <?php else: // current conditions, then the next five days ?>
-        <div class="weather-card__now">
-          <div class="weather-icon weather-icon--lg"><?= weather_icon($code) ?></div>
-          <div>
-            <h2><?= htmlspecialchars($name) ?></h2>
-            <p class="weather-card__temp"><?= round($data['current']['temperature_2m']) . $deg ?></p>
-            <p class="weather-card__summary"><?= weather_label($code) ?></p>
+  <section class="weather-panel">
+    <h1>Weather</h1>
+    <!-- puts the city cards side by side -->
+    <div class="weather__grid">
+      <?php foreach ($cities as $name => $city): // runs this block once for each city ?>
+      <?php
+        // asks the api for this city's weather (comes back as an array, or null if it failed)
+        $data = get_weather($city);
+        // pick the degree symbol depending on the city's unit
+        $deg = $city['unit'] == 'celsius' ? '°C' : '°F';
+        $code = $data['current']['weather_code'] ?? null;
+      ?>
+      <section class="weather-card<?= $data ? ' weather-card--' . weather_tone($code) : '' ?>">
+        <?php if (!$data): ?>
+          <h2><?= htmlspecialchars($name) ?></h2>
+          <!-- if the weather data can't be accessed this message is displayed -->
+          <p class="weather-card__error">Weather isn't available right now.</p>
+        <?php else: // current conditions, then the next five days ?>
+          <div class="weather-card__now">
+            <div class="weather-icon weather-icon--lg"><?= weather_icon($code) ?></div>
+            <div>
+              <h2><?= htmlspecialchars($name) ?></h2>
+              <p class="weather-card__temp"><?= round($data['current']['temperature_2m']) . $deg ?></p>
+              <p class="weather-card__summary"><?= weather_label($code) ?></p>
+            </div>
           </div>
-        </div>
 
-        <ol class="weather-card__days">
-          <?php foreach ($data['daily']['time'] as $i => $date): ?>
-            <?php $dayCode = $data['daily']['weather_code'][$i] ?? $code; ?>
-            <li>
-              <span class="weather-card__day<?= $i === 0 ? ' weather-card__day--today' : '' ?>">
-                <?= $i === 0 ? 'Today' : date('D', strtotime($date)) ?>
-              </span>
-              <span class="weather-icon weather-icon--<?= weather_kind($dayCode) ?>"><?= weather_icon($dayCode) ?></span>
-              <span class="weather-card__high"><?= round($data['daily']['temperature_2m_max'][$i]) ?>°</span>
-              <span class="weather-card__low"><?= round($data['daily']['temperature_2m_min'][$i]) ?>°</span>
-            </li>
-          <?php endforeach; ?>
-        </ol>
-      <?php endif; ?>
-    </section>
-    <?php endforeach; ?>
-  </div>
+          <ol class="weather-card__days">
+            <?php foreach ($data['daily']['time'] as $i => $date): ?>
+              <?php $dayCode = $data['daily']['weather_code'][$i] ?? $code; ?>
+              <li>
+                <span class="weather-card__day<?= $i === 0 ? ' weather-card__day--today' : '' ?>">
+                  <?= $i === 0 ? 'Today' : date('D', strtotime($date)) ?>
+                </span>
+                <span class="weather-icon weather-icon--<?= weather_kind($dayCode) ?>"><?= weather_icon($dayCode) ?></span>
+                <span class="weather-card__high"><?= round($data['daily']['temperature_2m_max'][$i]) ?>°</span>
+                <span class="weather-card__low"><?= round($data['daily']['temperature_2m_min'][$i]) ?>°</span>
+              </li>
+            <?php endforeach; ?>
+          </ol>
+        <?php endif; ?>
+      </section>
+      <?php endforeach; ?>
+    </div>
 
-  <p class="weather__credit">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+    <p class="weather__credit">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+  </section>
 </main>
 
 </body>
