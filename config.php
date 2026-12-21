@@ -1,5 +1,5 @@
 <?php
-    // Application-wide settings (used by every page)
+    // Globals - used by every page
     define('DB_HOST', 'localhost');
     define('DB_NAME', 'twin_cities');
     define('DB_USER', 'root');
